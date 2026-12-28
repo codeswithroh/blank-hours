@@ -1,0 +1,53 @@
+{
+  "name": "blank-hours",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "pull": "node scripts/pull.ts",
+    "refresh": "node scripts/refresh.ts",
+    "test": "node --test tests/*.test.ts",
+    "score": "node scripts/score.ts",
+    "load": "node scripts/load.ts",
+    "bundle": "node scripts/bundle.ts",
+    "logo": "node scripts/logo.ts",
+    "local": "docker compose -f local/compose.yaml up -d --wait",
+    "local:stop": "docker compose -f local/compose.yaml down",
+    "migrate": "node scripts/migrate.ts"
+  },
+  "dependencies": {
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/redaction": "^6.0.0",
+    "@fontsource/redaction-50": "^6.0.0",
+    "@fontsource/redaction-70": "^6.0.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "lenis": "^1.3.32",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "pg": "^8.23.1",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  },
+  "description": "Finds the hours Delhi's air monitors left blank and rebuilds them",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codeswithroh/blank-hours.git"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
