@@ -136,8 +136,8 @@ const [night] = await rows<object>(`
     count(*) filter (where b.verdict = 'off_scale')::int as off_scale,
     count(*) filter (where s.agency = 'DPCC')::int as dpcc_blank,
     count(*) filter (where s.agency = 'DPCC' and b.verdict = 'off_scale')::int as dpcc_off_scale
-  from rebuilt b join stations s on s.id = b.station_id
-  where b.verdict <> 'stuck' and b.hour between '2026-11-08 19:00+05:30' and '2026-11-09 08:00+05:30'`)
+  from rebuilt b join stations s on s.id = b.station_id left join readings r using (station_id, hour)
+  where public.reason_for(b.verdict, r.pm25) <> 'stuck' and b.hour between '2026-11-08 19:00+05:30' and '2026-11-09 08:00+05:30'`)
 await save("diwali_night", night)
 
 const released = await rows<object>(`

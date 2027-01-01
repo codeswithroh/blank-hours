@@ -5,6 +5,7 @@
   </picture>
   <h1>Blank Hours</h1>
   <p><b>Delhi's worst pollution hours are missing from the record. This finds them and rebuilds them.</b></p>
+  <p><a href="https://blank-hours.amplify.app"><b>Open the live site</b></a></p>
   <p>
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0a1216">
     <img alt="AWS Amplify Gen 3" src="https://img.shields.io/badge/AWS_Amplify-Gen_3-ff8f21">
@@ -70,7 +71,7 @@ Each blank hour also gets a likely reason:
 | Off the scale | The gas sensors kept reporting, and our range passes 1,000 somewhere in the gap |
 | Dust sensor silent | The gas sensors kept reporting, but nothing points past 1,000 |
 | Station dark | Most of the gas sensors stopped too |
-| Stuck reading | The same value repeated for four hours or more |
+| Faulty reading | The record has a number, but it is near zero between normal readings or repeats for four hours or more |
 
 These describe instruments. They say nothing about anyone's intent.
 
@@ -125,7 +126,18 @@ npm run dev
 
 Loading and rebuilding both seasons takes about a minute, and the full accuracy test takes about two more. Once the data is in, `npm test` checks that the rebuild cannot see hidden readings and that visitors cannot change anything.
 
-To deploy, link the folder to your own Amplify app with the AWS CLI. `amplify.jsonc` and `migrations/` are the whole setup.
+To put your own copy online, sign in with the AWS CLI and run:
+
+```bash
+aws amplifygen3 create
+aws amplifygen3 deploy -e production
+npm run cloud production load data/2025.csv.gz data/2026.csv.gz
+npm run cloud production refresh 2025-10-01 2025-12-31
+npm run cloud production refresh 2026-10-01 2026-12-27
+npm run cloud production score
+```
+
+`npm run cloud` runs any data script against a deployed database with a short-lived login. Ours took about 30 minutes to load, rebuild and score.
 
 To fetch other dates, run `npm run pull 2024-10-01 2024-12-31 data/2024.csv.gz`.
 

@@ -13,7 +13,7 @@
     "auth": {
       "appName": "blank-hours",
       "emailAndPassword": {
-        "enabled": true
+        "enabled": false
       }
     }
   }

@@ -16,8 +16,8 @@ export const REASONS: Record<Verdict, { label: string; detail: string }> = {
     detail: "Almost everything at the station stopped. Power, network or maintenance.",
   },
   stuck: {
-    label: "Stuck reading",
-    detail: "The same number repeated for four hours or more, so we do not trust it.",
+    label: "Faulty reading",
+    detail: "The record has a number, but it is near zero or repeats for four hours or more, so we do not trust it.",
   },
 }
 

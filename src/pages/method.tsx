@@ -85,8 +85,8 @@ const Method = () => (
           <dd>Most of the gas sensors stopped too.</dd>
         </div>
         <div className="reason-stuck">
-          <dt>Stuck reading</dt>
-          <dd>The same value came back for four hours or more. We treat it as blank and do not use it to rebuild others.</dd>
+          <dt>Faulty reading</dt>
+          <dd>The record has a number, but it is near zero or came back for four hours or more. We treat it as blank and do not use it to rebuild others.</dd>
         </div>
       </dl>
       <p>
