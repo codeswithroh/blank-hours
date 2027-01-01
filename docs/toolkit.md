@@ -23,3 +23,4 @@ AWS CLI 2.44.11, signed in with `aws login`.
 - `aws amplifygen3 deploy -e production` published https://blank-hours.amplify.app in 2 minutes (deployment `fvfvf113fx`). Both applied the migrations.
 - `npm run cloud production ...` loaded 224,446 station-hours in 3 minutes 24 seconds and rebuilt 11,217 blank ones in about 11 minutes. The accuracy test took 15 minutes and matched the local numbers.
 - `aws amplifygen3 db lint` found nothing on either environment. It skipped the function checks because `plpgsql_check` is not installed.
+- Two updates followed the same day. `z0755diabv` counted near-zero readings as faulty and switched off email sign-up, which the site does not use. `jgqam2l4sh` stopped each rebuild from scanning the whole readings table. On the live site the slowest of 21 test rebuilds fell from 1.70 to 1.23 seconds, with identical results.
