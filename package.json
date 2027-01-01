@@ -18,7 +18,8 @@
     "local": "docker compose -f local/compose.yaml up -d --wait",
     "local:stop": "docker compose -f local/compose.yaml down",
     "migrate": "node scripts/migrate.ts",
-    "cloud": "node scripts/cloud.ts"
+    "cloud": "node scripts/cloud.ts",
+    "check-live": "node scripts/check-live.ts"
   },
   "dependencies": {
     "@aws-amplifygen3/backend-client-js": "^1.0.0",
