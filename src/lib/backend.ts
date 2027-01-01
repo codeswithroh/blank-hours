@@ -22,8 +22,10 @@ export const fetchBlankNights = () => unwrap<BlankNight[]>(backend.rpc("blank_ni
 export const fetchInstruments = (station: number, from: string, to: string) =>
   unwrap<Instruments[]>(backend.rpc("instruments", { p_station: station, p_from: from, p_to: to }))
 
+const askTwice = <Result>(ask: () => Promise<Result>) => ask().catch(ask)
+
 export const rebuildHidden = (station: number, hidden: string[]) =>
-  unwrap<Rebuilt[]>(backend.rpc("rebuild", { p_station: station, p_from: hidden[0], p_to: hidden[hidden.length - 1], p_hidden: hidden }))
+  askTwice(() => unwrap<Rebuilt[]>(backend.rpc("rebuild", { p_station: station, p_from: hidden[0], p_to: hidden[hidden.length - 1], p_hidden: hidden })))
 
 export const fetchScores = async () => {
   const rows = await unwrap<{ test: string; result: unknown }[]>(backend.from("scores").select("test, result"))
