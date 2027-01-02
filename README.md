@@ -5,7 +5,7 @@
   </picture>
   <h1>Blank Hours</h1>
   <p><b>Delhi's worst pollution hours are missing from the record. This finds them and rebuilds them.</b></p>
-  <p><a href="https://blank-hours.amplify.app"><b>Open the live site</b></a></p>
+  <p><a href="https://blank-hours.amplify.app"><b>Open the live site</b></a> &nbsp;·&nbsp; <a href="https://youtu.be/tWfbbWjowNQ"><b>Watch the 100 second video</b></a></p>
   <p>
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0a1216">
     <img alt="AWS Amplify Gen 3" src="https://img.shields.io/badge/AWS_Amplify-Gen_3-ff8f21">
